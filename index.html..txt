@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Японские Кошки — Полное погружение</title>
+    <style>
+        :root {
+            --japan-red: #bc002d;
+            --soft-gray: #f8f9fa;
+            --dark-text: #2d3436;
+            --gold: #d4af37;
+        }
+
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--soft-gray);
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+
+        header {
+            background-color: var(--japan-red);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+
+
+        .container {
+            max-width: 900px;
+            margin: -50px auto 20px;
+            padding: 20px;
+        }
+
+
+        /* Карточки кошек */
+        .cat-card {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+
+        .cat-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+
+        .cat-card img:hover {
+            filter: brightness(1.1);
+        }
+
+
+        .cat-content {
+            padding: 30px;
+        }
+
+
+        /* Секция формы */
+        .booking-section {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: 50px;
+            border: 2px solid var(--gold);
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+
+        /* Кнопка с анимацией */
+        .btn {
+            background-color: var(--japan-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(188, 0, 45, 0.3);
+        }
+
+
+        .btn:hover {
+            background-color: #8a0021;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(188, 0, 45, 0.4);
+        }
+
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #b2bec3;
+        }
+
+
+        /* Уведомление */
+        #status-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e1f5fe;
+            border-radius: 10px;
+            text-align: center;
+            color: #0277bd;
+            font-weight: bold;
+            animation: fadeIn 0.5s;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+
+<audio id="purrSound">
+    <source src="https://www.soundjay.com/animals/sounds/cat-purr-1.mp3" type="audio/mpeg">
+</audio>
+
+
+<header>
+    <h1>Кошки Японии 🐈</h1>
+    <p>Почувствуйте уют и магию японских островов</p>
+</header>
+
+
+<div class="container">
+    
+    <section class="cat-card">
+        <img src="https://images.unsplash.com/photo-1593483316242-efb5420596ca?auto=format&fit=crop&w=1000" 
+             alt="Японский бобтейл" 
+             onclick="playPurr()">
+        <div class="cat-content">
+            <h2>Японский бобтейл</h2>
+            <p>Нажми на фото, чтобы услышать, как я мурчу!</p>
+        </div>
+    </section>
+
+
+    <section class="booking-section">
+        <h2 style="text-align:center; color: var(--japan-red);">Запись на кототерапию</h2>
+        <form id="catForm">
+            <div class="form-group">
+                <label>Как вас зовут?</label>
+                <input type="text" id="nameInput" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label>Кого хотите погладить?</label>
+                <select id="catSelect">
+                    <option value="белого бобтейла">Белого бобтейла</option>
+                    <option value="рыжего манеки">Рыжего Манеки-неко</option>
+                    <option value="пушистого курильца">Пушистого курильского бобтейла</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Отправить заявку 🐾</button>
+        </form>
+        <div id="status-msg"></div>
+    </section>
+
+
+</div>
+
+
+<footer>
+    &copy; 2026 Мастерская Японских Кошек | Создано с любовью
+</footer>
+
+
+<script>
+    const audio = document.getElementById('purrSound');
+
+
+    // Функция воспроизведения мурчания
+    function playPurr() {
+        audio.currentTime = 0; // Начать сначала
+        audio.play();
+    }
+
+
+    // Обработка формы
+    document.getElementById('catForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('nameInput').value;
+        const cat = document.getElementById('catSelect').value;
+        const msg = document.getElementById('status-msg');
+
+
+        // Играем звук при успешной отправке
+        playPurr();
+
+
+        msg.style.display = 'block';
+        msg.innerText = `Мяу! Спасибо, ${name}. Мы забронировали для вас время с ${cat}. Приходите скорее!`;
+        
+        this.reset();
+    });
+</script>
+
+
+</body>
+</html>
